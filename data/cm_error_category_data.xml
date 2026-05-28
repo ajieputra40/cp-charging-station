@@ -1,0 +1,50 @@
+<odoo>
+    <record id="idp_cm_error_category_otd" model="idp.cm.error.category">
+        <field name="code">otd_charger</field>
+        <field name="name">OTD charger</field>
+    </record>
+    <record id="idp_cm_error_category_xmd" model="idp.cm.error.category">
+        <field name="code">xmd_charger</field>
+        <field name="name">XMD charger</field>
+    </record>
+    <record id="idp_cm_error_category_rack" model="idp.cm.error.category">
+        <field name="code">rack_cabinet</field>
+        <field name="name">Rack cabinet</field>
+    </record>
+    <record id="idp_cm_error_category_cam" model="idp.cm.error.category">
+        <field name="code">cam</field>
+        <field name="name">Camera</field>
+    </record>
+    <record id="idp_cm_error_category_user" model="idp.cm.error.category">
+        <field name="code">user_error</field>
+        <field name="name">User error</field>
+    </record>
+    <record id="idp_cm_error_category_operation" model="idp.cm.error.category">
+        <field name="code">operation</field>
+        <field name="name">Operation</field>
+    </record>
+    <record id="idp_cm_error_category_objective" model="idp.cm.error.category">
+        <field name="code">objective_error</field>
+        <field name="name">Objective error</field>
+    </record>
+    <record id="idp_cm_error_category_be" model="idp.cm.error.category">
+        <field name="code">be_system</field>
+        <field name="name">BE system</field>
+    </record>
+    <record id="idp_cm_error_category_pccc" model="idp.cm.error.category">
+        <field name="code">pccc</field>
+        <field name="name">Fire prevention (PCCC)</field>
+    </record>
+    <record id="idp_cm_error_category_bat" model="idp.cm.error.category">
+        <field name="code">battery_swap</field>
+        <field name="name">Battery swap cabinet</field>
+    </record>
+    <record id="idp_cm_error_category_rec" model="idp.cm.error.category">
+        <field name="code">recognition</field>
+        <field name="name">Recognition</field>
+    </record>
+    <record id="idp_cm_error_category_elec" model="idp.cm.error.category">
+        <field name="code">electrical_system</field>
+        <field name="name">Electrical system</field>
+    </record>
+</odoo>

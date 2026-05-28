@@ -1,0 +1,19 @@
+<odoo>
+    <record id="idp_cm_activity_type_pm" model="idp.cm.activity.type">
+        <field name="code">PM</field>
+        <field name="name">Preventive Maintenance</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="idp_cm_activity_type_survey" model="idp.cm.activity.type">
+        <field name="code">SURVEY</field>
+        <field name="name">Survey</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="idp_cm_activity_type_commissioning" model="idp.cm.activity.type">
+        <field name="code">COMMISSIONING</field>
+        <field name="name">Commissioning</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

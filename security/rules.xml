@@ -1,0 +1,38 @@
+<odoo>
+    <record id="rule_idp_cm_ticket_cluster_user" model="ir.rule">
+        <field name="name">Continental Power CP Trouble Ticket by Cluster Membership</field>
+        <field name="model_id" ref="model_idp_cm_ticket"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_user'))]"/>
+        <field name="domain_force">[
+            '|', '|',
+            ('cluster_id.member_user_ids', 'in', [user.id]),
+            ('engineer_id', '=', user.id),
+            ('manager_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="rule_idp_cm_ticket_manager_all" model="ir.rule">
+        <field name="name">Continental Power CP Trouble Ticket Manager Full Cluster</field>
+        <field name="model_id" ref="model_idp_cm_ticket"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_manager'))]"/>
+        <field name="domain_force">[
+            '|',
+            ('cluster_id.manager_user_id', '=', user.id),
+            ('cluster_id.member_user_ids', 'in', [user.id])
+        ]</field>
+    </record>
+
+    <record id="rule_idp_cm_ticket_engineer_assigned_only" model="ir.rule">
+        <field name="name">Continental Power CP Trouble Ticket Engineer Assigned Only</field>
+        <field name="model_id" ref="model_idp_cm_ticket"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_engineer'))]"/>
+        <field name="domain_force">[('engineer_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_idp_cm_ticket_admin_all" model="ir.rule">
+        <field name="name">Continental Power CP Trouble Ticket Admin Full Access</field>
+        <field name="model_id" ref="model_idp_cm_ticket"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

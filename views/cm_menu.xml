@@ -1,0 +1,24 @@
+<odoo>
+    <menuitem id="menu_idp_cm_root" name="TT Charging Station" sequence="85" groups="idp_charging_station.group_idp_cm_user" web_icon="idp_charging_station,static/description/cs.png"/>
+    <menuitem id="menu_idp_cm_engineer_root" name="Engineer's TT" sequence="86" groups="idp_charging_station.group_idp_cm_engineer" web_icon="idp_charging_station,static/description/cs-en.png"/>
+
+    <menuitem id="menu_idp_cm_ticket" name="Trouble Tickets" parent="menu_idp_cm_root" action="action_idp_cm_ticket" sequence="10" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_pm_ticket" name="PM" parent="menu_idp_cm_root" sequence="90" groups="base.group_no_one"/>
+    <menuitem id="menu_idp_survey_ticket" name="Survey" parent="menu_idp_cm_root" sequence="91" groups="base.group_no_one"/>
+    <menuitem id="menu_idp_commissioning_ticket" name="Commissioning" parent="menu_idp_cm_root" sequence="92" groups="base.group_no_one"/>
+
+    <menuitem id="menu_idp_cm_ticket_engineer" name="Trouble Tickets" parent="menu_idp_cm_engineer_root" action="action_idp_cm_ticket_engineer" sequence="5" groups="idp_charging_station.group_idp_cm_engineer"/>
+    <menuitem id="menu_idp_pm_ticket_engineer" name="PM Tickets" parent="menu_idp_cm_engineer_root" sequence="90" groups="base.group_no_one"/>
+    <menuitem id="menu_idp_survey_ticket_engineer" name="Survey Tickets" parent="menu_idp_cm_engineer_root" sequence="91" groups="base.group_no_one"/>
+    <menuitem id="menu_idp_commissioning_ticket_engineer" name="Commissioning Tickets" parent="menu_idp_cm_engineer_root" sequence="92" groups="base.group_no_one"/>
+
+    <menuitem id="menu_idp_cm_master" name="Master Data" parent="menu_idp_cm_root" sequence="20" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_activity_type" name="Activity Types" parent="menu_idp_cm_master" action="action_idp_cm_activity_type" sequence="21" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_province" name="Provinces" parent="menu_idp_cm_master" action="action_idp_cm_province" sequence="22" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_error_category" name="Error Categories" parent="menu_idp_cm_master" action="action_idp_cm_error_category" sequence="23" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_error_detail" name="Error Details" parent="menu_idp_cm_master" action="action_idp_cm_error_detail" sequence="24" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_handling_action" name="Handling Actions" parent="menu_idp_cm_master" action="action_idp_cm_handling_action" sequence="25" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_cluster" name="Clusters" parent="menu_idp_cm_master" action="action_idp_cm_cluster" sequence="26" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_station" name="Stations" parent="menu_idp_cm_master" action="action_idp_cm_station" sequence="27" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+    <menuitem id="menu_idp_cm_api_monitoring" name="API Monitoring" parent="menu_idp_cm_root" action="action_idp_cm_api_log" sequence="30" groups="idp_charging_station.group_idp_cm_manager,idp_charging_station.group_idp_cm_admin"/>
+</odoo>

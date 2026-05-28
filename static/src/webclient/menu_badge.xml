@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="idp_charging_station.HomeMenuBadge"
+       t-inherit="ica_web_responsive.HomeMenu"
+       t-inherit-mode="extension">
+        <xpath expr="//a[contains(@class, 'o_app o_menuitem')]" position="attributes">
+            <attribute name="class" add="position-relative" separator=" "/>
+        </xpath>
+        <xpath expr="//a[contains(@class, 'o_app o_menuitem')]" position="inside">
+            <t t-if="getMenuBadge(app)">
+                <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 mt-1 me-1">
+                    <t t-esc="getMenuBadge(app)"/>
+                </span>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

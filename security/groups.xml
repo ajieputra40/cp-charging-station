@@ -1,0 +1,28 @@
+<odoo>
+    <record id="module_category_idp_cm" model="ir.module.category">
+        <field name="name">Continental Power CP Charging Station</field>
+        <field name="sequence">45</field>
+    </record>
+
+    <record id="group_idp_cm_user" model="res.groups">
+        <field name="name">Continental Power CP User</field>
+        <field name="category_id" ref="idp_charging_station.module_category_idp_cm"/>
+    </record>
+
+    <record id="group_idp_cm_manager" model="res.groups">
+        <field name="name">Continental Power CP Cluster Manager</field>
+        <field name="category_id" ref="idp_charging_station.module_category_idp_cm"/>
+        <field name="implied_ids" eval="[(4, ref('idp_charging_station.group_idp_cm_user'))]"/>
+    </record>
+
+    <record id="group_idp_cm_engineer" model="res.groups">
+        <field name="name">Continental Power CP Engineer</field>
+        <field name="category_id" ref="idp_charging_station.module_category_idp_cm"/>
+    </record>
+
+    <record id="group_idp_cm_admin" model="res.groups">
+        <field name="name">Continental Power CP Admin</field>
+        <field name="category_id" ref="idp_charging_station.module_category_idp_cm"/>
+        <field name="implied_ids" eval="[(4, ref('idp_charging_station.group_idp_cm_manager'))]"/>
+    </record>
+</odoo>

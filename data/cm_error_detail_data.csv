@@ -1,0 +1,215 @@
+id,code,name,active
+idp_cm_error_detail_otd_001,OTD-001,REC Fault,1
+idp_cm_error_detail_otd_002,OTD-002,PLC Circuit Fault,1
+idp_cm_error_detail_otd_003,OTD-003,Main Board Fault,1
+idp_cm_error_detail_otd_004,OTD-004,GFIC Main Board Fault,1
+idp_cm_error_detail_otd_005,OTD-005,RFID Circuit Fault,1
+idp_cm_error_detail_otd_006,OTD-006,High Voltage Circuit Fault,1
+idp_cm_error_detail_otd_007,OTD-007,Charging Gun Control Circuit Fault,1
+idp_cm_error_detail_otd_008,OTD-008,Fan Control Circuit Fault,1
+idp_cm_error_detail_otd_009,OTD-009,LED Circuit Fault,1
+idp_cm_error_detail_otd_010,OTD-010,Relay Control Circuit Fault,1
+idp_cm_error_detail_otd_011,OTD-011,4G Communication Module Fault,1
+idp_cm_error_detail_otd_012,OTD-012,A7 Circuit Fault,1
+idp_cm_error_detail_otd_013,OTD-013,PDU Module Fault,1
+idp_cm_error_detail_otd_014,OTD-014,SECC Module Fault,1
+idp_cm_error_detail_otd_015,OTD-015,Protection Circuit Fault,1
+idp_cm_error_detail_otd_016,OTD-016,M4 Control Circuit Fault,1
+idp_cm_error_detail_otd_017,OTD-017,Terminal Device Control Circuit Fault,1
+idp_cm_error_detail_otd_018,OTD-018,Router Fault,1
+idp_cm_error_detail_otd_019,OTD-019,IMD Circuit Fault,1
+idp_cm_error_detail_otd_020,OTD-020,Cooling Fan Fault,1
+idp_cm_error_detail_otd_021,OTD-021,HX Cooler Fault,1
+idp_cm_error_detail_otd_022,OTD-022,Memory Card Card Reader Fault,1
+idp_cm_error_detail_otd_023,OTD-023,Network Switch Fault,1
+idp_cm_error_detail_otd_024,OTD-024,Power Converter Fault 12V 24V,1
+idp_cm_error_detail_otd_025,OTD-025,Terminal Block Fault Damaged Short Circuit,1
+idp_cm_error_detail_otd_026,OTD-026,Electrical Switching Device Fault,1
+idp_cm_error_detail_otd_027,OTD-027,Electrical Protection Device Fault,1
+idp_cm_error_detail_otd_028,OTD-028,Relay Fault,1
+idp_cm_error_detail_otd_029,OTD-029,Contactor Fault,1
+idp_cm_error_detail_otd_030,OTD-030,Power Supply Cable Fault,1
+idp_cm_error_detail_otd_031,OTD-031,Module Connection Cable Fault,1
+idp_cm_error_detail_otd_032,OTD-032,Sensor Fault,1
+idp_cm_error_detail_otd_033,OTD-033,Door Switch Fault,1
+idp_cm_error_detail_otd_034,OTD-034,Meter Fault,1
+idp_cm_error_detail_otd_035,OTD-035,RJ45 Connector Fault,1
+idp_cm_error_detail_otd_036,OTD-036,Water Leakage Condensation Fault,1
+idp_cm_error_detail_otd_037,OTD-037,Display Fault,1
+idp_cm_error_detail_otd_038,OTD-038,Charging Gun Fault,1
+idp_cm_error_detail_otd_039,OTD-039,Gun Holder Dock Fault,1
+idp_cm_error_detail_otd_040,OTD-040,Indicator Light LED Button Failure,1
+idp_cm_error_detail_otd_041,OTD-041,Mechanical Wear Fault,1
+idp_cm_error_detail_otd_042,OTD-042,Label Fault,1
+idp_cm_error_detail_otd_043,OTD-043,Emergency Stop Button Fault,1
+idp_cm_error_detail_otd_044,OTD-044,Charging Station Firmware Fault,1
+idp_cm_error_detail_otd_045,OTD-045,Board Firmware Fault,1
+idp_cm_error_detail_otd_046,OTD-046,Connection Freeze Disconnection,1
+idp_cm_error_detail_otd_047,OTD-047,Service Unavailable,1
+idp_cm_error_detail_otd_048,OTD-048,Charging Session Frozen,1
+idp_cm_error_detail_otd_049,OTD-049,Other Charger Fault,1
+idp_cm_error_detail_otd_050,OTD-050,QT Board Fault,1
+idp_cm_error_detail_otd_051,OTD-051,Smoke Sensor Fault,1
+idp_cm_error_detail_otd_052,OTD-052,Temperature Sensor Fault,1
+idp_cm_error_detail_otd_053,OTD-053,Charger Configuration Fault,1
+idp_cm_error_detail_otd_054,OTD-054,AC Contactor Fault,1
+idp_cm_error_detail_otd_055,OTD-055,DC Contactor Fault,1
+idp_cm_error_detail_otd_056,OTD-056,Fuse Fault,1
+idp_cm_error_detail_otd_057,OTD-057,24V Fan Power Supply Fault,1
+idp_cm_error_detail_otd_058,OTD-058,Socket Fault,1
+idp_cm_error_detail_otd_059,OTD-059,ETH AC Circuit Fault,1
+idp_cm_error_detail_otd_060,OTD-060,PCBA AC Circuit Fault,1
+idp_cm_error_detail_otd_061,OTD-061,OCPP AC Circuit Fault,1
+idp_cm_error_detail_otd_062,OTD-062,QCA Circuit Fault,1
+idp_cm_error_detail_otd_063,OTD-063,Cooling Fan Fault,1
+idp_cm_error_detail_otd_064,OTD-064,DC Meter Fault,1
+idp_cm_error_detail_otd_065,OTD-065,Module SECC Communication Fault,1
+idp_cm_error_detail_otd_066,OTD-066,QT SECC Communication Fault,1
+idp_cm_error_detail_otd_067,OTD-067,HV SECC Communication Fault,1
+idp_cm_error_detail_otd_068,OTD-068,Power Sharing Not Allowed Fault,1
+idp_cm_error_detail_otd_069,OTD-069,Charger Link Cable Fault,1
+idp_cm_error_detail_otd_070,OTD-070,Temperature Signal Read Fault Gun to SECC,1
+idp_cm_error_detail_otd_071,OTD-071,SPD Surge Protection Device Fault,1
+idp_cm_error_detail_otd_072,OTD-072,Noise Filter Circuit Fault,1
+idp_cm_error_detail_otd_073,OTD-073,Light Sensor Fault,1
+idp_cm_error_detail_otd_074,OTD-074,QT IO Circuit Fault,1
+idp_cm_error_detail_otd_075,OTD-075,QT Socket Network Splitter Fault,1
+idp_cm_error_detail_otd_076,OTD-076,SECC Circuit Fault,1
+idp_cm_error_detail_otd_077,OTD-077,Power Module Fault,1
+idp_cm_error_detail_xmd_001,XMD-001,2 Port Main Board Fault,1
+idp_cm_error_detail_xmd_002,XMD-002,4 Port Main Board Fault,1
+idp_cm_error_detail_xmd_003,XMD-003,CCS Circuit Fault,1
+idp_cm_error_detail_xmd_004,XMD-004,Indicator Light Fault,1
+idp_cm_error_detail_xmd_005,XMD-005,Socket Fault,1
+idp_cm_error_detail_xmd_006,XMD-006,QR Label Fault,1
+idp_cm_error_detail_xmd_007,XMD-007,Other Fault,1
+idp_cm_error_detail_rack_001,RACK-001,Rack Cabinet Fault,1
+idp_cm_error_detail_rack_002,RACK-002,24 Port Patch Panel Fault,1
+idp_cm_error_detail_rack_003,RACK-003,16 Port POE Switch Fault,1
+idp_cm_error_detail_rack_004,RACK-004,8 Port POE Switch Fault,1
+idp_cm_error_detail_rack_005,RACK-005,24 Port POE Switch Fault,1
+idp_cm_error_detail_rack_006,RACK-006,Meraki Device Fault,1
+idp_cm_error_detail_rack_007,RACK-007,Rack Cooling System Fault,1
+idp_cm_error_detail_rack_008,RACK-008,Converter Fault,1
+idp_cm_error_detail_rack_009,RACK-009,Network Cable Fault,1
+idp_cm_error_detail_rack_010,RACK-010,FTTH Cable Cut,1
+idp_cm_error_detail_rack_011,RACK-011,Network Device Hang,1
+idp_cm_error_detail_rack_012,RACK-012,UPS Fault,1
+idp_cm_error_detail_rack_013,RACK-013,Modem Fault,1
+idp_cm_error_detail_rack_014,RACK-014,UPS Power Supply Fault,1
+idp_cm_error_detail_rack_015,RACK-015,Socket Fault,1
+idp_cm_error_detail_rack_016,RACK-016,Other Fault,1
+idp_cm_error_detail_cam_001,CAM-001,IP POE Camera Failure,1
+idp_cm_error_detail_cam_002,CAM-002,Camera Misaligned Obstructed,1
+idp_cm_error_detail_cam_003,CAM-003,POE Failure,1
+idp_cm_error_detail_cam_004,CAM-004,Network Port Failure,1
+idp_cm_error_detail_cam_005,CAM-005,Recorder Fault,1
+idp_cm_error_detail_cam_006,CAM-006,Socket Fault,1
+idp_cm_error_detail_user_001,USER-001,Emergency Button Pressed by User,1
+idp_cm_error_detail_user_002,USER-002,User Vandalism,1
+idp_cm_error_detail_user_003,USER-003,Vehicle Collision by User,1
+idp_cm_error_detail_user_004,USER-004,Other User Caused Fault,1
+idp_cm_error_detail_user_005,USER-005,CCS Power Network Off Fault,1
+idp_cm_error_detail_op_001,OP-001,Camera Configuration Fault,1
+idp_cm_error_detail_op_002,OP-002,Charger Configuration Fault,1
+idp_cm_error_detail_op_003,OP-003,Acceptance Commissioning Fault,1
+idp_cm_error_detail_obj_001,OBJ-001,Natural Disaster Weather Impact,1
+idp_cm_error_detail_obj_002,OBJ-002,Ground Subsidence Surface Cracking,1
+idp_cm_error_detail_obj_003,OBJ-003,Fire Explosion Caused by Vehicle,1
+idp_cm_error_detail_obj_004,OBJ-004,External Power Network Outage,1
+idp_cm_error_detail_obj_005,OBJ-005,Fire Protection Equipment Missing,1
+idp_cm_error_detail_obj_006,OBJ-006,Power Cut by EVN,1
+idp_cm_error_detail_obj_007,OBJ-007,FTTH Cut by ISP,1
+idp_cm_error_detail_obj_008,OBJ-008,Other External Factors,1
+idp_cm_error_detail_obj_010,OBJ-010,Network Fault Cable Connection Loss,1
+idp_cm_error_detail_obj_011,OBJ-011,Power Quality Issue Voltage Instability Phase Loss,1
+idp_cm_error_detail_be_001,BE-001,Station System Connection Loss,1
+idp_cm_error_detail_be_002,BE-002,Network Fluctuation,1
+idp_cm_error_detail_be_003,BE-003,Camera System DNS Misconfiguration,1
+idp_cm_error_detail_be_004,BE-004,Other System Fault,1
+idp_cm_error_detail_pccc_001,PCCC-001,Fire Command Board Damaged Fallen,1
+idp_cm_error_detail_pccc_002,PCCC-002,Fire Cabinet Lock Failure,1
+idp_cm_error_detail_pccc_003,PCCC-003,Fire Cabinet Door Failure,1
+idp_cm_error_detail_pccc_004,PCCC-004,5kg Powder Extinguisher Failure,1
+idp_cm_error_detail_pccc_005,PCCC-005,CO2 Extinguisher Failure,1
+idp_cm_error_detail_pccc_006,PCCC-006,35kg Powder Extinguisher Failure,1
+idp_cm_error_detail_pccc_007,PCCC-007,Interlock System Failure,1
+idp_cm_error_detail_pccc_008,PCCC-008,Interlock Button Failure,1
+idp_cm_error_detail_bat_001,BAT-001,Battery Failure,1
+idp_cm_error_detail_bat_002,BAT-002,Battery Missing,1
+idp_cm_error_detail_bat_003,BAT-003,Cabinet Deformed Damaged,1
+idp_cm_error_detail_bat_004,BAT-004,Cabinet Door Failure,1
+idp_cm_error_detail_bat_005,BAT-005,Air Conditioner Failure,1
+idp_cm_error_detail_bat_006,BAT-006,Power Module Failure,1
+idp_cm_error_detail_bat_007,BAT-007,Main Board Failure,1
+idp_cm_error_detail_bat_008,BAT-008,PLC Board Failure,1
+idp_cm_error_detail_bat_009,BAT-009,Display Failure,1
+idp_cm_error_detail_bat_010,BAT-010,Touchscreen Freeze Lag Stripe,1
+idp_cm_error_detail_bat_011,BAT-011,Paint Peeling Fading,1
+idp_cm_error_detail_bat_012,BAT-012,QT Circuit Fault,1
+idp_cm_error_detail_bat_013,BAT-013,Smoke Sensor Fault,1
+idp_cm_error_detail_bat_014,BAT-014,Temperature Sensor Fault,1
+idp_cm_error_detail_bat_015,BAT-015,CRR Circuit Fault,1
+idp_cm_error_detail_bat_016,BAT-016,BCC Circuit Fault,1
+idp_cm_error_detail_bat_017,BAT-017,Battery Compartment Fault,1
+idp_cm_error_detail_bat_018,BAT-018,Battery Housing Fault,1
+idp_cm_error_detail_bat_019,BAT-019,Cabinet Information Fault,1
+idp_cm_error_detail_bat_020,BAT-020,Camera Fault,1
+idp_cm_error_detail_bat_021,BAT-021,Socket Fault,1
+idp_cm_error_detail_bat_022,BAT-022,Temperature Sensor Fault,1
+idp_cm_error_detail_bat_023,BAT-023,Cooling Fan Fault,1
+idp_cm_error_detail_bat_024,BAT-024,Fan Control Circuit Fault,1
+idp_cm_error_detail_bat_025,BAT-025,Electrical Switching Device Fault MCB RCBO RCCB MCCB,1
+idp_cm_error_detail_bat_026,BAT-026,Electrical Protection Device Fault ELCB Fuse,1
+idp_cm_error_detail_bat_027,BAT-027,Power Cable Fault Main Cable PE,1
+idp_cm_error_detail_bat_028,BAT-028,Relay Fault,1
+idp_cm_error_detail_bat_029,BAT-029,Power Converter Fault 12V 24V,1
+idp_cm_error_detail_bat_030,BAT-030,Door Switch Fault,1
+idp_cm_error_detail_bat_031,BAT-031,DC Meter Fault,1
+idp_cm_error_detail_bat_032,BAT-032,Mechanical Wear Corrosion Lock Damage,1
+idp_cm_error_detail_bat_033,BAT-033,Label Fault QR Reflective Product Label,1
+idp_cm_error_detail_bat_034,BAT-034,Connection Freeze Disconnection,1
+idp_cm_error_detail_bat_035,BAT-035,Service Unavailable,1
+idp_cm_error_detail_bat_036,BAT-036,Transaction Session Frozen,1
+idp_cm_error_detail_bat_037,BAT-037,Battery Charging Power Supply Fault,1
+idp_cm_error_detail_bat_038,BAT-038,LED Circuit Fault,1
+idp_cm_error_detail_bat_039,BAT-039,RJ45 Connector Fault,1
+idp_cm_error_detail_bat_040,BAT-040,SPD Surge Protection Device Fault,1
+idp_cm_error_detail_bat_041,BAT-041,Light Sensor Fault,1
+idp_cm_error_detail_bat_042,BAT-042,Battery Swap Cabinet Firmware Fault,1
+idp_cm_error_detail_bat_043,BAT-043,Terminal Block Fault Damaged Short Circuit,1
+idp_cm_error_detail_rec_001,REC-001,Signboard Failure,1
+idp_cm_error_detail_rec_002,REC-002,Sign Light Burnt,1
+idp_cm_error_detail_rec_003,REC-003,High Bay Light Failure,1
+idp_cm_error_detail_rec_004,REC-004,High Bay Light Burnt,1
+idp_cm_error_detail_rec_005,REC-005,Hanging Sign Failure,1
+idp_cm_error_detail_rec_006,REC-006,Hanging Sign Light Burnt,1
+idp_cm_error_detail_rec_007,REC-007,Regulation Sign Failure,1
+idp_cm_error_detail_rec_008,REC-008,Advertising Panel Failure,1
+idp_cm_error_detail_rec_009,REC-009,Advertising Panel Light Burnt,1
+idp_cm_error_detail_rec_010,REC-010,Backdrop Light Burnt,1
+idp_cm_error_detail_elec_001,ELEC-001,Transformer Fuse Failure,1
+idp_cm_error_detail_elec_002,ELEC-002,RMU Fuse Failure,1
+idp_cm_error_detail_elec_003,ELEC-003,Medium Voltage Disconnector Failure,1
+idp_cm_error_detail_elec_004,ELEC-004,Low Voltage Disconnector Failure,1
+idp_cm_error_detail_elec_005,ELEC-005,RMU Failure,1
+idp_cm_error_detail_elec_006,ELEC-006,Transformer Failure,1
+idp_cm_error_detail_elec_007,ELEC-007,Transformer Mechanical Wear,1
+idp_cm_error_detail_elec_008,ELEC-008,Medium Voltage Cable Fault,1
+idp_cm_error_detail_elec_009,ELEC-009,Substation Foundation Subsidence,1
+idp_cm_error_detail_elec_010,ELEC-010,Switching Device Trip,1
+idp_cm_error_detail_elec_011,ELEC-011,Phase Indicator Light Failure,1
+idp_cm_error_detail_elec_012,ELEC-012,3 Phase AC Meter Failure,1
+idp_cm_error_detail_elec_013,ELEC-013,Electrical Switching Device Fault,1
+idp_cm_error_detail_elec_014,ELEC-014,Electrical Protection Device Fault,1
+idp_cm_error_detail_elec_015,ELEC-015,Current Transformer Failure,1
+idp_cm_error_detail_elec_016,ELEC-016,Contactor Failure,1
+idp_cm_error_detail_elec_017,ELEC-017,Busbar Failure,1
+idp_cm_error_detail_elec_018,ELEC-018,AOM Selector Switch Failure,1
+idp_cm_error_detail_elec_019,ELEC-019,24h Timer Failure,1
+idp_cm_error_detail_elec_020,ELEC-020,Power Cable Failure,1
+idp_cm_error_detail_elec_021,ELEC-021,Electrical Cabinet Short Circuit Burn,1
+idp_cm_error_detail_elec_022,ELEC-022,Electrical Cabinet Collision,1
+idp_cm_error_detail_elec_023,ELEC-023,Cabinet Door Lock Failure,1
+idp_cm_error_detail_elec_024,ELEC-024,Electrical Cabinet Door Failure,1
+idp_cm_error_detail_elec_025,ELEC-025,Other Electrical System Fault,1

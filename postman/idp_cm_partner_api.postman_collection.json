@@ -1,0 +1,263 @@
+{
+  "info": {
+    "_postman_id": "4fd01ae0-63b0-4c1c-a3a8-6c63d5d98f61",
+    "name": "IDP CM Partner API",
+    "description": "Postman collection for IDP Charging Station partner APIs: create case and evaluate case.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://portal.pmt.co.id"
+    },
+    {
+      "key": "access_token",
+      "value": "YOUR_PARTNER_ACCESS_TOKEN"
+    },
+    {
+      "key": "created_case_id",
+      "value": "251224000812630"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Case - Success Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"StationPartnerID\": \"ST-PMT-0001\",\n  \"PartnerRefVoucherID\": \"260511000001001\",\n  \"OrderNote\": \"Customer reports charger cannot start transaction.\",\n  \"ExpectedDeliveryDate\": \"2026-05-11T14:00:00Z\",\n  \"CustomerName\": \"Budi Santoso\",\n  \"ProvinceID\": \"31\",\n  \"DistrictID\": \"3171\",\n  \"WardID\": \"3171021001\",\n  \"Address\": \"Jl. Jend. Sudirman No. 10, Jakarta\",\n  \"PhoneNumber\": \"081234567890\",\n  \"occurrenceTime\": \"2026-05-11T09:30:00Z\",\n  \"senverity\": \"high\",\n  \"occurrenceFrequency\": \"3 times today\",\n  \"needAppointment\": true,\n  \"ErrorCode\": \"EVS-001\",\n  \"ErrorName\": \"Connector Failure\",\n  \"ItemProductList\": [\n    {\n      \"ProductType\": \"charger\",\n      \"ProductTypeName\": \"EV Charger\",\n      \"ProductSerial\": \"EVC-0001-ABC\",\n      \"Quantity\": 1,\n      \"Model\": \"FastCharge-120\"\n    },\n    {\n      \"ProductType\": \"connector\",\n      \"ProductTypeName\": \"CCS2 Connector\",\n      \"ProductSerial\": \"CCS2-9988\",\n      \"Quantity\": 1,\n      \"Model\": \"CCS2-Pro\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/cases",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "cases"
+          ]
+        },
+        "description": "Create a CM case from partner system. Required fields: StationPartnerID, PartnerRefVoucherID, Address."
+      },
+      "response": [
+        {
+          "name": "Success Response Example",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"StationPartnerID\": \"ST-PMT-0001\",\n  \"PartnerRefVoucherID\": \"260511000001001\",\n  \"Address\": \"Jl. Jend. Sudirman No. 10, Jakarta\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cases"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"IsError\": false,\n  \"StatusID\": 0,\n  \"Message\": \"Create order success\",\n  \"MessageDetail\": \"Create order success: 251224000812630\",\n  \"ResultObject\": \"251224000812630\"\n}"
+        },
+        {
+          "name": "Error Response Example - Station Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"StationPartnerID\": \"UNKNOWN-STATION\",\n  \"PartnerRefVoucherID\": \"260511000001001\",\n  \"Address\": \"Jl. Jend. Sudirman No. 10, Jakarta\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cases"
+              ]
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"IsError\": true,\n  \"StatusID\": 401,\n  \"Message\": \"Create order fail\",\n  \"MessageDetail\": \"StationPartnerID: not_found\",\n  \"ResultObject\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Evaluate Case - Success Example",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ShipmentOrderID\": \"{{created_case_id}}\",\n  \"QualityAssessTypeID\": \"19\",\n  \"Note\": \"Repair completed and charger is working normally.\",\n  \"Notification\": \"Customer has been informed that the issue is resolved.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/cases/_evaluate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "cases",
+            "_evaluate"
+          ]
+        },
+        "description": "Evaluate an existing case. Required fields: ShipmentOrderID, QualityAssessTypeID. QualityAssessTypeID examples: 19=Closed, 20=Reopened, 201=Repairing."
+      },
+      "response": [
+        {
+          "name": "Success Response Example",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ShipmentOrderID\": \"251224000812630\",\n  \"QualityAssessTypeID\": \"19\",\n  \"Note\": \"Repair completed and charger is working normally.\",\n  \"Notification\": \"Customer has been informed that the issue is resolved.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/cases/_evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cases",
+                "_evaluate"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"IsError\": false,\n  \"Message\": \"Update case success\",\n  \"MessageDetail\": \"Update case success: 251224000812630\"\n}"
+        },
+        {
+          "name": "Error Response Example - Case Not Found",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ShipmentOrderID\": \"260116000002606\",\n  \"QualityAssessTypeID\": \"19\",\n  \"Note\": \"Attempt to close non-existing case.\",\n  \"Notification\": \"No notification sent.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/cases/_evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cases",
+                "_evaluate"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"IsError\": true,\n  \"Message\": \"Update case fail\",\n  \"MessageDetail\": \"RepairCase with mwgCaseId=260116000002606 not found\"\n}"
+        }
+      ]
+    }
+  ]
+}

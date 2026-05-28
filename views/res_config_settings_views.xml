@@ -1,0 +1,29 @@
+<odoo>
+    <record id="view_res_config_settings_idp_cm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.idp.cm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Continental Power CP Charging Station" name="idp_charging_station" groups="base.group_system">
+                    <block title="CM API Settings">
+                        <setting string="Inbound API Key" help="Used for Authorization Bearer on CM inbound APIs.">
+                            <field name="idp_cm_inbound_api_key" password="True"/>
+                        </setting>
+                    </block>
+                    <block title="VOMS Outbound Settings">
+                        <setting string="VOMS Base URL">
+                            <field name="idp_cm_voms_base_url" placeholder="https://test-api-cloud.vinfast.vn"/>
+                        </setting>
+                        <setting string="VOMS Partner Code">
+                            <field name="idp_cm_voms_partner_code"/>
+                        </setting>
+                        <setting string="VOMS Basic Token" help="Value only, without 'Basic ' prefix.">
+                            <field name="idp_cm_voms_basic_token" password="True"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

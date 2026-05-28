@@ -1,0 +1,30 @@
+<odoo>
+    <record id="seq_idp_cm_ticket" model="ir.sequence">
+        <field name="name">Continental Power CP CM Ticket Sequence</field>
+        <field name="code">idp.cm.ticket</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <record id="seq_idp_pm_ticket" model="ir.sequence">
+        <field name="name">Continental Power CP PM Ticket Sequence</field>
+        <field name="code">idp.pm.ticket</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <record id="seq_idp_survey_ticket" model="ir.sequence">
+        <field name="name">Continental Power CP Survey Ticket Sequence</field>
+        <field name="code">idp.survey.ticket</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <record id="seq_idp_commissioning_ticket" model="ir.sequence">
+        <field name="name">Continental Power CP Commissioning Ticket Sequence</field>
+        <field name="code">idp.commissioning.ticket</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>
