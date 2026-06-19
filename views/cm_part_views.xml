@@ -1,0 +1,223 @@
+<odoo>
+    <record id="view_idp_cm_material_code_tree" model="ir.ui.view">
+        <field name="name">idp.cm.material.code.tree</field>
+        <field name="model">idp.cm.material.code</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="chinese_name"/>
+                <field name="material_model"/>
+                <field name="note"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_idp_cm_material_code_form" model="ir.ui.view">
+        <field name="name">idp.cm.material.code.form</field>
+        <field name="model">idp.cm.material.code</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="chinese_name"/>
+                        <field name="material_model"/>
+                        <field name="note"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_idp_cm_material_code" model="ir.actions.act_window">
+        <field name="name">Material Codes</field>
+        <field name="res_model">idp.cm.material.code</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_idp_cm_part_record_tree" model="ir.ui.view">
+        <field name="name">idp.cm.part.record.tree</field>
+        <field name="model">idp.cm.part.record</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="request_date"/>
+                <field name="shipping_pickup_date"/>
+                <field name="sn"/>
+                <field name="model"/>
+                <field name="station_name"/>
+                <field name="material_code"/>
+                <field name="quantity"/>
+                <field name="material_name"/>
+                <field name="vendor"/>
+                <field name="actual_arrive_date"/>
+                <field name="state"/>
+                <field name="return_status"/>
+                <field name="timeline"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_idp_cm_part_record_form" model="ir.ui.view">
+        <field name="name">idp.cm.part.record.form</field>
+        <field name="model">idp.cm.part.record</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_shipped" string="Mark Shipped/Pickup" type="object" class="btn-primary" invisible="state != 'requested'"/>
+                    <button name="action_mark_received" string="Mark Received" type="object" class="btn-primary" invisible="state != 'shipped'"/>
+                    <button name="action_mark_installed" string="Mark Installed" type="object" class="btn-primary" invisible="state not in ['received']"/>
+                    <button name="action_mark_returned" string="Mark Faulty Part Returned" type="object" class="btn-primary" invisible="return_status == 'done' or state not in ['installed', 'done']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,shipped,received,installed,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="ticket_id"/>
+                            <field name="request_date"/>
+                            <field name="shipping_pickup_date"/>
+                            <field name="actual_arrive_date"/>
+                            <field name="installed_date"/>
+                            <field name="faulty_return_date"/>
+                        </group>
+                        <group>
+                            <field name="sn"/>
+                            <field name="model"/>
+                            <field name="station_id" readonly="1"/>
+                            <field name="station_name" readonly="1"/>
+                            <field name="province_master_id" readonly="1"/>
+                            <field name="cluster_id" readonly="1"/>
+                            <field name="engineer_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="material_id"/>
+                            <field name="material_code" readonly="1"/>
+                            <field name="material_name" readonly="1"/>
+                            <field name="quantity"/>
+                            <field name="vendor"/>
+                        </group>
+                        <group>
+                            <field name="return_status"/>
+                            <field name="timeline" readonly="1"/>
+                            <field name="used_part_line_id" readonly="1"/>
+                            <field name="returned_part_line_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_idp_cm_part_record_search" model="ir.ui.view">
+        <field name="name">idp.cm.part.record.search</field>
+        <field name="model">idp.cm.part.record</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ticket_id"/>
+                <field name="sn"/>
+                <field name="station_name"/>
+                <field name="material_id"/>
+                <filter string="My Engineer Parts" name="my_engineer_parts" domain="[('engineer_id', '=', uid)]"/>
+                <filter string="Requested" name="requested" domain="[('state','=','requested')]"/>
+                <filter string="Received" name="received" domain="[('state','=','received')]"/>
+                <filter string="Installed" name="installed" domain="[('state','=','installed')]"/>
+                <filter string="Faulty Return NY" name="return_ny" domain="[('return_status','=','ny')]"/>
+                <filter string="Faulty Return Done" name="return_done" domain="[('return_status','=','done')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Return Status" name="group_return_status" context="{'group_by':'return_status'}"/>
+                    <filter string="Cluster" name="group_cluster" context="{'group_by':'cluster_id'}"/>
+                    <filter string="Engineer" name="group_engineer" context="{'group_by':'engineer_id'}"/>
+                    <filter string="Vendor" name="group_vendor" context="{'group_by':'vendor'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_idp_cm_part_record" model="ir.actions.act_window">
+        <field name="name">Part Records</field>
+        <field name="res_model">idp.cm.part.record</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="idp_charging_station.view_idp_cm_part_record_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_charging_station.group_idp_cm_manager'), ref('idp_charging_station.group_idp_cm_admin')])]"/>
+    </record>
+
+    <record id="action_idp_cm_part_record_engineer" model="ir.actions.act_window">
+        <field name="name">Part Records</field>
+        <field name="res_model">idp.cm.part.record</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('engineer_id', '=', uid)]</field>
+        <field name="search_view_id" ref="idp_charging_station.view_idp_cm_part_record_search"/>
+    </record>
+
+    <record id="view_idp_cm_ticket_form_part_record" model="ir.ui.view">
+        <field name="name">idp.cm.ticket.form.part.record</field>
+        <field name="model">idp.cm.ticket</field>
+        <field name="inherit_id" ref="idp_charging_station.view_idp_cm_ticket_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[.//field[@name='handling_type']]" position="after">
+                <page string="Part Records">
+                    <field name="part_record_ids">
+                        <list editable="bottom">
+                            <field name="name" readonly="1"/>
+                            <field name="request_date"/>
+                            <field name="shipping_pickup_date"/>
+                            <field name="sn"/>
+                            <field name="model"/>
+                            <field name="material_id"/>
+                            <field name="quantity"/>
+                            <field name="vendor"/>
+                            <field name="actual_arrive_date"/>
+                            <field name="state"/>
+                            <field name="return_status"/>
+                            <field name="timeline" readonly="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_idp_cm_ticket_form_engineer_part_record" model="ir.ui.view">
+        <field name="name">idp.cm.ticket.form.engineer.part.record</field>
+        <field name="model">idp.cm.ticket</field>
+        <field name="inherit_id" ref="idp_charging_station.view_idp_cm_ticket_form_engineer"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[.//field[@name='handling_type']]" position="after">
+                <page string="Part Records">
+                    <field name="part_record_ids">
+                        <list editable="bottom">
+                            <field name="name" readonly="1"/>
+                            <field name="request_date"/>
+                            <field name="shipping_pickup_date"/>
+                            <field name="sn"/>
+                            <field name="model"/>
+                            <field name="material_id"/>
+                            <field name="quantity"/>
+                            <field name="vendor"/>
+                            <field name="actual_arrive_date"/>
+                            <field name="state"/>
+                            <field name="return_status"/>
+                            <field name="timeline" readonly="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

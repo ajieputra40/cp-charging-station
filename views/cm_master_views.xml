@@ -40,6 +40,7 @@
             <list>
                 <field name="name"/>
                 <field name="code"/>
+                <field name="cluster_id"/>
                 <field name="active"/>
             </list>
         </field>
@@ -54,6 +55,7 @@
                     <group>
                         <field name="name"/>
                         <field name="code"/>
+                        <field name="cluster_id"/>
                         <field name="active"/>
                     </group>
                 </sheet>
@@ -197,6 +199,15 @@
                     <group>
                         <field name="member_user_ids" widget="many2many_tags"/>
                     </group>
+                    <group string="Provinces">
+                        <field name="province_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="active"/>
+                            </list>
+                        </field>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -237,8 +248,8 @@
                         <field name="station_partner_id"/>
                         <field name="name"/>
                         <field name="staff_in_charge_id"/>
-                        <field name="cluster_id"/>
                         <field name="province_master_id"/>
+                        <field name="cluster_id" readonly="1"/>
                         <field name="active"/>
                     </group>
                     <group>

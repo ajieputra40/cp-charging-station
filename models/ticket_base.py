@@ -177,6 +177,14 @@ class IdpTicketBase(models.AbstractModel):
             rec.province_master_id = station.province_master_id
             rec.manager_id = station.cluster_id.manager_user_id
 
+    @api.onchange("province_master_id")
+    def _onchange_province_master_id(self):
+        for rec in self:
+            if rec.station_id:
+                continue
+            rec.cluster_id = rec.province_master_id.cluster_id
+            rec.manager_id = rec.cluster_id.manager_user_id
+
     @api.depends("expected_delivery_date", "state", "completed_date")
     def _compute_sla_fields(self):
         now = fields.Datetime.now()
@@ -399,6 +407,9 @@ class IdpTicketBase(models.AbstractModel):
             if vals.get("station_id") and not vals.get("province_master_id"):
                 station = self.env["idp.cm.station"].browse(vals["station_id"])
                 vals["province_master_id"] = station.province_master_id.id
+            if vals.get("province_master_id") and not vals.get("cluster_id"):
+                province = self.env["idp.cm.province"].browse(vals["province_master_id"])
+                vals["cluster_id"] = province.cluster_id.id
             if vals.get("cluster_id") and not vals.get("manager_id"):
                 cluster = self.env["idp.cm.cluster"].browse(vals["cluster_id"])
                 vals["manager_id"] = cluster.manager_user_id.id

@@ -1,0 +1,3 @@
+<odoo>
+    <function model="idp.cm.province" name="init_default_region_data"/>
+</odoo>

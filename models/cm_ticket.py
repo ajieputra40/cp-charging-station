@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class TroubleTicket(models.Model):
@@ -16,6 +17,7 @@ class TroubleTicket(models.Model):
     )
     item_line_ids = fields.One2many("idp.cm.ticket.item", "ticket_id")
     error_line_ids = fields.One2many("idp.cm.ticket.error.line", "ticket_id", string="Error Lines")
+    part_record_ids = fields.One2many("idp.cm.part.record", "ticket_id", string="Part Records")
     parts_used_ids = fields.One2many("idp.cm.ticket.parts", "ticket_id", domain=[("part_type", "=", "used")])
     parts_returned_ids = fields.One2many("idp.cm.ticket.parts", "ticket_id", domain=[("part_type", "=", "returned")])
 

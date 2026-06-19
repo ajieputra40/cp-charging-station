@@ -35,4 +35,62 @@
         <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_admin'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
+
+    <record id="rule_idp_cm_part_record_user" model="ir.rule">
+        <field name="name">Continental Power CP Part Record by Cluster Membership</field>
+        <field name="model_id" ref="model_idp_cm_part_record"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_user'))]"/>
+        <field name="domain_force">[
+            '|', '|',
+            ('cluster_id.member_user_ids', 'in', [user.id]),
+            ('engineer_id', '=', user.id),
+            ('manager_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="rule_idp_cm_part_record_manager" model="ir.rule">
+        <field name="name">Continental Power CP Part Record Manager</field>
+        <field name="model_id" ref="model_idp_cm_part_record"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_manager'))]"/>
+        <field name="domain_force">[
+            '|',
+            ('cluster_id.manager_user_id', '=', user.id),
+            ('cluster_id.member_user_ids', 'in', [user.id])
+        ]</field>
+    </record>
+
+    <record id="rule_idp_cm_part_record_engineer" model="ir.rule">
+        <field name="name">Continental Power CP Part Record Engineer</field>
+        <field name="model_id" ref="model_idp_cm_part_record"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_engineer'))]"/>
+        <field name="domain_force">[('engineer_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_idp_cm_part_record_admin" model="ir.rule">
+        <field name="name">Continental Power CP Part Record Admin</field>
+        <field name="model_id" ref="model_idp_cm_part_record"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_idp_pm_atp_ticket_manager" model="ir.rule">
+        <field name="name">Continental Power PM ATP Ticket Manager</field>
+        <field name="model_id" ref="model_idp_pm_atp_ticket"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_manager'))]"/>
+        <field name="domain_force">['|', ('manager_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_idp_pm_atp_ticket_engineer" model="ir.rule">
+        <field name="name">Continental Power PM ATP Ticket Engineer</field>
+        <field name="model_id" ref="model_idp_pm_atp_ticket"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_engineer'))]"/>
+        <field name="domain_force">[('engineer_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_idp_pm_atp_ticket_admin" model="ir.rule">
+        <field name="name">Continental Power PM ATP Ticket Admin</field>
+        <field name="model_id" ref="model_idp_pm_atp_ticket"/>
+        <field name="groups" eval="[(4, ref('idp_charging_station.group_idp_cm_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
 </odoo>

@@ -20,6 +20,13 @@ access_idp_cm_cluster_engineer,idp.cm.cluster engineer,model_idp_cm_cluster,idp_
 access_idp_cm_station_user,idp.cm.station user,model_idp_cm_station,idp_charging_station.group_idp_cm_user,1,0,0,0
 access_idp_cm_station_manager,idp.cm.station manager,model_idp_cm_station,idp_charging_station.group_idp_cm_manager,1,1,1,0
 access_idp_cm_station_engineer,idp.cm.station engineer,model_idp_cm_station,idp_charging_station.group_idp_cm_engineer,1,0,0,0
+access_idp_cm_material_code_user,idp.cm.material.code user,model_idp_cm_material_code,idp_charging_station.group_idp_cm_user,1,0,0,0
+access_idp_cm_material_code_manager,idp.cm.material.code manager,model_idp_cm_material_code,idp_charging_station.group_idp_cm_manager,1,1,1,0
+access_idp_cm_material_code_engineer,idp.cm.material.code engineer,model_idp_cm_material_code,idp_charging_station.group_idp_cm_engineer,1,0,0,0
+access_idp_cm_part_record_user,idp.cm.part.record user,model_idp_cm_part_record,idp_charging_station.group_idp_cm_user,1,0,0,0
+access_idp_cm_part_record_manager,idp.cm.part.record manager,model_idp_cm_part_record,idp_charging_station.group_idp_cm_manager,1,1,1,0
+access_idp_cm_part_record_engineer,idp.cm.part.record engineer,model_idp_cm_part_record,idp_charging_station.group_idp_cm_engineer,1,1,1,0
+access_idp_cm_part_record_admin,idp.cm.part.record admin,model_idp_cm_part_record,idp_charging_station.group_idp_cm_admin,1,1,1,1
 access_idp_cm_ticket_user,idp.cm.ticket user,model_idp_cm_ticket,idp_charging_station.group_idp_cm_user,1,0,0,0
 access_idp_cm_ticket_manager,idp.cm.ticket manager,model_idp_cm_ticket,idp_charging_station.group_idp_cm_manager,1,1,1,0
 access_idp_cm_ticket_engineer,idp.cm.ticket engineer,model_idp_cm_ticket,idp_charging_station.group_idp_cm_engineer,1,1,0,0
@@ -33,3 +40,12 @@ access_idp_cm_ticket_parts_user,idp.cm.ticket.parts user,model_idp_cm_ticket_par
 access_idp_cm_ticket_parts_engineer,idp.cm.ticket.parts engineer,model_idp_cm_ticket_parts,idp_charging_station.group_idp_cm_engineer,1,1,1,0
 access_idp_cm_api_log_manager,idp.cm.api.log manager,model_idp_cm_api_log,idp_charging_station.group_idp_cm_manager,1,0,0,0
 access_idp_cm_api_log_admin,idp.cm.api.log admin,model_idp_cm_api_log,idp_charging_station.group_idp_cm_admin,1,1,1,0
+access_idp_pm_atp_ticket_manager,idp.pm.atp.ticket manager,model_idp_pm_atp_ticket,idp_charging_station.group_idp_cm_manager,1,1,1,0
+access_idp_pm_atp_ticket_admin,idp.pm.atp.ticket admin,model_idp_pm_atp_ticket,idp_charging_station.group_idp_cm_admin,1,1,1,1
+access_idp_pm_atp_ticket_engineer,idp.pm.atp.ticket engineer,model_idp_pm_atp_ticket,idp_charging_station.group_idp_cm_engineer,1,1,0,0
+access_idp_pm_atp_ticket_checklist_manager,idp.pm.atp.ticket.checklist manager,model_idp_pm_atp_ticket_checklist,idp_charging_station.group_idp_cm_manager,1,1,1,0
+access_idp_pm_atp_ticket_checklist_admin,idp.pm.atp.ticket.checklist admin,model_idp_pm_atp_ticket_checklist,idp_charging_station.group_idp_cm_admin,1,1,1,1
+access_idp_pm_atp_ticket_checklist_engineer,idp.pm.atp.ticket.checklist engineer,model_idp_pm_atp_ticket_checklist,idp_charging_station.group_idp_cm_engineer,1,1,1,0
+access_idp_pm_atp_ticket_photo_manager,idp.pm.atp.ticket.photo manager,model_idp_pm_atp_ticket_photo,idp_charging_station.group_idp_cm_manager,1,1,1,0
+access_idp_pm_atp_ticket_photo_admin,idp.pm.atp.ticket.photo admin,model_idp_pm_atp_ticket_photo,idp_charging_station.group_idp_cm_admin,1,1,1,1
+access_idp_pm_atp_ticket_photo_engineer,idp.pm.atp.ticket.photo engineer,model_idp_pm_atp_ticket_photo,idp_charging_station.group_idp_cm_engineer,1,1,1,0

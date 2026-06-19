@@ -1,0 +1,860 @@
+<odoo>
+    <record id="paperformat_idp_atp_ticket" model="report.paperformat">
+        <field name="name">ATP Ticket A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">4</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="paperformat_idp_pm_ticket" model="report.paperformat">
+        <field name="name">PM Ticket A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_idp_pm_ticket" model="ir.actions.report">
+        <field name="name">PM Ticket</field>
+        <field name="model">idp.pm.atp.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">idp_charging_station.report_idp_pm_ticket</field>
+        <field name="report_file">idp_charging_station.report_idp_pm_ticket</field>
+        <field name="print_report_name">'%s.pdf' % (object.name or 'PM_Ticket')</field>
+        <field name="paperformat_id" ref="idp_charging_station.paperformat_idp_pm_ticket"/>
+    </record>
+
+    <record id="action_report_idp_atp_ticket" model="ir.actions.report">
+        <field name="name">ATP Ticket</field>
+        <field name="model">idp.pm.atp.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">idp_charging_station.report_idp_atp_ticket</field>
+        <field name="report_file">idp_charging_station.report_idp_atp_ticket</field>
+        <field name="print_report_name">'%s.pdf' % (object.name or 'ATP_Ticket')</field>
+        <field name="paperformat_id" ref="idp_charging_station.paperformat_idp_atp_ticket"/>
+    </record>
+
+    <template id="report_idp_atp_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page atp-page">
+                        <style>
+                            .atp-page {
+                                font-family: Arial, sans-serif;
+                                color: #25384d;
+                                font-size: 11pt;
+                                line-height: 1.22;
+                                position: relative;
+                                padding: 0 28px 40px 28px;
+                            }
+                            .atp-watermark {
+                                position: fixed;
+                                right: 18px;
+                                bottom: 50px;
+                                font-size: 260pt;
+                                font-weight: 700;
+                                color: #aab2bd;
+                                opacity: 0.18;
+                                line-height: 0.8;
+                                z-index: 0;
+                                transform: rotate(-18deg);
+                            }
+                            .atp-content {
+                                position: relative;
+                                z-index: 1;
+                            }
+                            .atp-header {
+                                margin: 0 0 10px 0;
+                                padding: 0;
+                            }
+                            .atp-logo {
+                                width: 210px;
+                                height: auto;
+                                display: block;
+                                margin: 0;
+                            }
+                            .atp-title {
+                                margin: 18px 0 26px 0;
+                                text-align: center;
+                                font-weight: 700;
+                                color: #24374b;
+                                line-height: 1.25;
+                            }
+                            .atp-title div:first-child {
+                                font-size: 19pt;
+                            }
+                            .atp-title div:last-child {
+                                font-size: 18pt;
+                            }
+                            .atp-meta {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 24px;
+                            }
+                            .atp-meta td {
+                                border: none !important;
+                                padding: 1px 0;
+                                vertical-align: top;
+                                font-size: 12pt;
+                            }
+                            .atp-meta tr {
+                                border: none !important;
+                            }
+                            .atp-meta tbody {
+                                border: none !important;
+                            }
+                            .atp-meta .label {
+                                width: 39%;
+                            }
+                            .atp-meta .sep {
+                                width: 24px;
+                                text-align: center;
+                            }
+                            .atp-meta .value {
+                                line-height: 1.35;
+                            }
+                            .atp-note {
+                                margin: 8px 0 14px 0;
+                                font-size: 11pt;
+                                font-style: italic;
+                                line-height: 1.35;
+                            }
+                            .atp-note strong {
+                                font-style: italic;
+                            }
+                            .atp-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 6px;
+                            }
+                            .atp-table thead {
+                                display: table-header-group;
+                            }
+                            .atp-table th,
+                            .atp-table td {
+                                border: 1px solid #1f1f1f;
+                                padding: 4px 6px;
+                                vertical-align: top;
+                                background: #fff;
+                            }
+                            .atp-table th {
+                                text-align: center;
+                                font-size: 11pt;
+                                font-weight: 700;
+                            }
+                            .atp-table .no-col {
+                                width: 7%;
+                                text-align: center;
+                                vertical-align: middle;
+                            }
+                            .atp-table .item-col {
+                                width: 26%;
+                                vertical-align: middle;
+                            }
+                            .atp-table .detail-col {
+                                width: 44%;
+                            }
+                            .atp-table .result-col {
+                                width: 23%;
+                                text-align: center;
+                                vertical-align: middle;
+                                font-size: 15pt;
+                                font-weight: 700;
+                            }
+                            .atp-table .section td {
+                                font-weight: 700;
+                                font-size: 11pt;
+                                padding: 4px 6px;
+                            }
+                            .atp-summary {
+                                margin: 34px 0 110px 8px;
+                                font-size: 11pt;
+                                line-height: 1.35;
+                            }
+                            .atp-bast {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 8px;
+                            }
+                            .atp-bast td {
+                                border: 1px solid #1f1f1f;
+                                padding: 3px 4px;
+                                vertical-align: top;
+                                background: #fff;
+                            }
+                            .atp-bast .head {
+                                font-weight: 700;
+                            }
+                            .atp-bast .label-col {
+                                width: 21%;
+                            }
+                            .atp-bast .name-col {
+                                width: 21%;
+                            }
+                            .atp-bast .position-col {
+                                width: 30%;
+                            }
+                            .atp-bast .extra-col {
+                                width: 28%;
+                            }
+                            .atp-footer {
+                                position: fixed;
+                                left: 0;
+                                right: 0;
+                                bottom: 8px;
+                                text-align: center;
+                                font-size: 11pt;
+                                z-index: 1;
+                            }
+                        </style>
+                        <div class="atp-watermark">V</div>
+                        <div class="atp-content">
+                            <div class="atp-header">
+                                <img class="atp-logo" src="/idp_charging_station/static/description/v-green-logo.png" alt="V-GREEN"/>
+                            </div>
+
+                            <div class="atp-title">
+                                <div>ACCEPTANCE FORM OF CHARGING STATION</div>
+                                <div>FORMULIR SERAH TERIMA STASIUN PENGISIAN DAYA</div>
+                            </div>
+
+                            <table class="atp-meta">
+                                <tbody>
+                                    <tr>
+                                        <td class="label">Date/Tanggal</td>
+                                        <td class="sep">:</td>
+                                        <td class="value"><span t-out="o.atp_date and '%s/%s/%s' % (o.atp_date.month, o.atp_date.day, o.atp_date.year) or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Charging Station Code/<br/>Kode Stasiun Pengisian Daya</td>
+                                        <td class="sep">:</td>
+                                        <td class="value"><span t-out="o.site_reference or o.station_code or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Serial Number Charger/<br/>Nomor Serial Charger</td>
+                                        <td class="sep">:</td>
+                                        <td class="value"><span t-out="o.charger_serial_short or o.charger_serial_no or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Address/Alamat</td>
+                                        <td class="sep">:</td>
+                                        <td class="value"><span t-out="o.station_id.address or o.site_name or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">On behalf of V-Green/<br/>Perwakilan V-Green</td>
+                                        <td class="sep">:</td>
+                                        <td class="value">
+                                            <div><span t-out="o.vgreen_setup_pic_id.name or '-'"/> (Setup)</div>
+                                            <div><span t-out="o.vgreen_operation_pic_id.name or '-'"/> (Operation)</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">On behalf of Vendor/<br/>Perwakilan Vendor</td>
+                                        <td class="sep">:</td>
+                                        <td class="value"><span t-out="o.cp_pic or o.engineer_employee_id.name or ''"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="atp-note">
+                                <div><strong>Note:</strong> 1 charging station/1 report. If 1 of chargers fail the acceptance test --&gt; the entire charging station will fail.</div>
+                                <div><strong>Catatan:</strong> 1 stasiun pengisian/ 1 laporan. Jika salah satu charger gagal dalam uji penerimaan → seluruh stasiun pengisian dianggap gagal.</div>
+                            </div>
+
+                            <table class="atp-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Item/Butir</th>
+                                        <th>Detail/Rincian</th>
+                                        <th>Result/Hasil</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="result_text" t-value="''"/>
+                                    <t t-foreach="o.checklist_line_ids.sorted('sequence')" t-as="line">
+                                        <t t-if="line.sequence == 1">
+                                            <tr class="section">
+                                                <td class="no-col">I</td>
+                                                <td colspan="3">Construction &amp; Installation/ Pembangunan &amp; Pemasangan</td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="line.sequence == 4">
+                                            <tr class="section">
+                                                <td class="no-col">II</td>
+                                                <td colspan="3">Equipment/ Perangkat</td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="line.sequence == 9">
+                                            <tr class="section">
+                                                <td class="no-col">III</td>
+                                                <td colspan="3">Function/ Fungsi</td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="line.sequence &lt;= 12">
+                                            <tr>
+                                                <td class="no-col"><span t-field="line.sequence"/></td>
+                                                <td class="item-col"><span t-field="line.name"/></td>
+                                                <td class="detail-col"><span t-field="line.description"/></td>
+                                                <td class="result-col">
+                                                    <t t-if="line.answer == 'ok'">OK</t>
+                                                    <t t-elif="line.answer == 'nok'">NOK</t>
+                                                    <t t-else="">-</t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="line.sequence == 13 and line.answer == 'ok'">
+                                            <t t-set="result_text" t-value="'OK/LOLOS'"/>
+                                        </t>
+                                        <t t-if="line.sequence == 13 and line.answer == 'nok'">
+                                            <t t-set="result_text" t-value="'NOK/TIDAK LOLOS'"/>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <div class="atp-summary">
+                                <div>Result/Hasil <span t-out="result_text or 'OK/LOLOS'"/></div>
+                                <div>Other issue/Masalah lain: <span t-out="o.atp_issue or 'No issue'"/></div>
+                            </div>
+
+                            <table class="atp-bast">
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="head">Representative: OPERATIONS COMPANY V-GREEN ("V-Green")<br/>Perwakilan: OPERATIONS COMPANY V-GREEN ("V-Green")</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-col">Mr./Ms/Bapak:</td>
+                                        <td class="name-col"><span t-out="o.vgreen_setup_pic_id.name or '-'"/></td>
+                                        <td class="position-col">Position/Jabatan : Setup Specialist</td>
+                                        <td class="extra-col"/>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-col">Mr./Ms/Bapak:</td>
+                                        <td class="name-col"><span t-out="o.vgreen_operation_pic_id.name or '-'"/></td>
+                                        <td class="position-col">Position/Jabatan: Operation Specialist</td>
+                                        <td class="extra-col"/>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4" class="head">Representative/Perwakilan: ("Vendor")</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-col">Mr./Ms/Bapak / Ibu :</td>
+                                        <td class="name-col"><span t-out="o.cp_pic or o.engineer_employee_id.name or '-'"/></td>
+                                        <td class="position-col">Position/Jabatan :</td>
+                                        <td class="extra-col"/>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-col">Mr./Ms/Bapak / Ibu :</td>
+                                        <td class="name-col"/>
+                                        <td class="position-col">Position/Jabatan :</td>
+                                        <td class="extra-col"/>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4">
+                                            Handover Time/Waktu Serah Terima:
+                                            <t t-if="o.atp_date"><span t-field="o.atp_date"/></t>
+                                            <t t-if="o.handover_month">. <span t-out="o.handover_month"/> Bulan setelah Go-Live</t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Start/Mulai</td>
+                                        <td colspan="3"><span t-field="o.atp_start_time" t-options="{'widget': 'float_time'}"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Finish/Selesai</td>
+                                        <td colspan="3"><span t-field="o.atp_end_time" t-options="{'widget': 'float_time'}"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="atp-footer"><span class="page"/></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_idp_pm_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page pm-page">
+                        <style>
+                            .pm-page {
+                                font-family: "Times New Roman", serif;
+                                color: #000;
+                                font-size: 10pt;
+                                line-height: 1.12;
+                                padding: 4px 18px 18px 18px;
+                            }
+                            .pm-title {
+                                text-align: center;
+                                font-size: 18pt;
+                                font-weight: 700;
+                                margin: 10px 0 10px 0;
+                            }
+                            .pm-ref {
+                                text-align: center;
+                                font-size: 11pt;
+                                font-weight: 700;
+                                margin-bottom: 14px;
+                            }
+                            .pm-section {
+                                font-size: 13pt;
+                                font-weight: 700;
+                                margin: 8px 0 10px 28px;
+                            }
+                            .pm-info {
+                                width: 84%;
+                                border-collapse: collapse;
+                                margin: 0 0 10px 34px;
+                                border: none !important;
+                            }
+                            .pm-info td {
+                                border: none;
+                                padding: 0 4px;
+                                vertical-align: top;
+                                font-size: 11pt;
+                            }
+                            .pm-info tr,
+                            .pm-info tbody {
+                                border: none !important;
+                            }
+                            .pm-info .label {
+                                width: 30%;
+                            }
+                            .pm-info .sep {
+                                width: 3%;
+                                text-align: center;
+                            }
+                            .pm-info .value {
+                                width: 67%;
+                            }
+                            .pm-info .indent {
+                                display: block;
+                                margin-left: 58px;
+                            }
+                            .pm-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 4px;
+                            }
+                            .pm-table th,
+                            .pm-table td {
+                                border: 1px solid #111;
+                                padding: 3px 6px;
+                                vertical-align: top;
+                                font-size: 10pt;
+                            }
+                            .pm-table th {
+                                text-align: center;
+                                font-weight: 700;
+                            }
+                            .pm-table .no {
+                                width: 7%;
+                                text-align: center;
+                                vertical-align: middle;
+                            }
+                            .pm-table .item {
+                                width: 24%;
+                                vertical-align: middle;
+                            }
+                            .pm-table .criteria {
+                                width: 44%;
+                            }
+                            .pm-table .status {
+                                width: 13%;
+                                text-align: center;
+                                vertical-align: middle;
+                                font-size: 11pt;
+                            }
+                            .pm-table .remarks {
+                                width: 12%;
+                                text-align: center;
+                                vertical-align: middle;
+                            }
+                            .pm-table .group-row td {
+                                font-weight: 700;
+                                padding: 2px 6px;
+                            }
+                            .pm-subtitle {
+                                font-size: 13pt;
+                                font-weight: 700;
+                                margin: 18px 0 8px 28px;
+                            }
+                            .pm-conclusion {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin: 0 0 18px 0;
+                            }
+                            .pm-conclusion td {
+                                border: 1px solid #111;
+                                padding: 3px 8px;
+                                vertical-align: top;
+                                font-size: 10pt;
+                            }
+                            .pm-conclusion .label {
+                                width: 20%;
+                                font-weight: 700;
+                            }
+                            .pm-conclusion .summary-box {
+                                height: 78px;
+                            }
+                            .pm-followup {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 34px;
+                            }
+                            .pm-followup th,
+                            .pm-followup td {
+                                border: 1px solid #111;
+                                padding: 3px 6px;
+                                vertical-align: top;
+                                font-size: 10pt;
+                            }
+                            .pm-followup th {
+                                text-align: center;
+                                font-weight: 700;
+                            }
+                            .pm-followup .row-no {
+                                width: 6%;
+                                text-align: center;
+                            }
+                            .pm-sign {
+                                width: 100%;
+                                border-collapse: collapse;
+                            }
+                            .pm-sign td {
+                                border: 1px solid #111;
+                                padding: 4px 6px;
+                                text-align: center;
+                                vertical-align: top;
+                                font-size: 10pt;
+                            }
+                            .pm-sign .head {
+                                font-size: 10pt;
+                                font-weight: 700;
+                            }
+                            .pm-sign .sub {
+                                font-style: italic;
+                                font-size: 9pt;
+                            }
+                            .pm-sign .sign-space {
+                                height: 86px;
+                                vertical-align: bottom;
+                            }
+                            .pm-sign .date-row {
+                                font-style: italic;
+                                font-size: 9pt;
+                            }
+                            .pm-photo-page {
+                                font-family: "Times New Roman", serif;
+                                padding: 8px 20px 20px 20px;
+                            }
+                            .pm-photo-title {
+                                text-align: center;
+                                font-size: 18pt;
+                                font-weight: 700;
+                                margin: 8px 0 20px 0;
+                            }
+                            .pm-photo-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                            }
+                            .pm-photo-table td {
+                                border: 1px solid #111;
+                                width: 33.33%;
+                                vertical-align: top;
+                                text-align: center;
+                                padding: 0;
+                            }
+                            .pm-photo-box {
+                                height: 228px;
+                                padding: 8px 6px 4px 6px;
+                            }
+                            .pm-photo-box img {
+                                max-width: 100%;
+                                max-height: 208px;
+                            }
+                            .pm-photo-name {
+                                border-top: 1px solid #111;
+                                padding: 4px 4px 6px 4px;
+                                font-size: 9pt;
+                                font-weight: 700;
+                                min-height: 32px;
+                            }
+                            .pm-photo-note {
+                                display: block;
+                                margin-top: 2px;
+                                font-weight: 700;
+                            }
+                            .page-break {
+                                page-break-before: always;
+                            }
+                        </style>
+
+                        <div class="pm-title">PERIODIC MAINTENANCE RECORD</div>
+                        <div class="pm-ref">Ref. No.: <span t-out="o.name or ''"/> / Month: <span t-out="o.pm_date and o.pm_date.strftime('%m') or ''"/></div>
+
+                        <div class="pm-section">A. GENERAL INFORMATION</div>
+                        <table class="pm-info">
+                            <tbody>
+                                <tr>
+                                    <td class="label">Maintenance date</td>
+                                    <td class="sep">:</td>
+                                    <td class="value"><span t-out="o.pm_date and '%s/%s/%s' % (o.pm_date.month, o.pm_date.day, o.pm_date.year) or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Performed by</td>
+                                    <td class="sep">:</td>
+                                    <td class="value"><span t-out="o.engineer_employee_id.name or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Contact number</td>
+                                    <td class="sep">:</td>
+                                    <td class="value"><span t-out="o.technician_phone or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Executing entity</td>
+                                    <td class="sep">:</td>
+                                    <td class="value">
+                                        <div>VGREEN</div>
+                                        <div class="indent">Equipment Supplier</div>
+                                        <div class="indent">Authorized Partner/ Service Supplier</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Station code</td>
+                                    <td class="sep">:</td>
+                                    <td class="value"><span t-out="o.station_code or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Station name</td>
+                                    <td class="sep">:</td>
+                                    <td class="value"><span t-out="o.site_name or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Country/ Business unit</td>
+                                    <td class="sep">:</td>
+                                    <td class="value">Indonesia</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pm-subtitle">B. MAINTENANCE CHECKLIST</div>
+                        <table class="pm-table">
+                            <thead>
+                                <tr>
+                                    <th class="no">No.</th>
+                                    <th class="item">Item</th>
+                                    <th class="criteria">Maintenance Requirements/<br/>Acceptance Criteria</th>
+                                    <th class="status">Status<br/>(OK/ NG)</th>
+                                    <th class="remarks">Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="group-row">
+                                    <td colspan="5">A. Visual inspection &amp; cleaning</td>
+                                </tr>
+                                <t t-foreach="o.checklist_line_ids.sorted('sequence')" t-as="line">
+                                    <t t-if="line.sequence == 3">
+                                        <tr class="group-row">
+                                            <td colspan="5">Equipment &amp; system functional inspection</td>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td class="no"><span t-field="line.sequence"/></td>
+                                        <td class="item">
+                                            <t t-if="line.sequence == 1">Asset quantity verification</t>
+                                            <t t-elif="line.sequence == 2">Cleaning the exterior of the equipment and the charging station / battery swapping cabinet area</t>
+                                            <t t-elif="line.sequence == 3">Signage</t>
+                                            <t t-elif="line.sequence == 4">Lighting system</t>
+                                            <t t-elif="line.sequence == 5">Wheel Stoppers &amp; Parking Markings</t>
+                                            <t t-elif="line.sequence == 6">Fire Protection System</t>
+                                            <t t-elif="line.sequence == 7">Labels &amp; Stickers</t>
+                                            <t t-elif="line.sequence == 8">Network Cabinet (Rack)</t>
+                                            <t t-elif="line.sequence == 9">CCTV System</t>
+                                            <t t-elif="line.sequence == 10">Electrical Cabinets</t>
+                                            <t t-elif="line.sequence == 11">AC Chargers</t>
+                                            <t t-elif="line.sequence == 12">DC / Ultra-Fast Chargers</t>
+                                            <t t-elif="line.sequence == 13">Battery Swapping cabinet</t>
+                                            <t t-else=""><span t-field="line.name"/></t>
+                                        </td>
+                                        <td class="criteria">
+                                            <t t-if="line.sequence == 1">Asset quantity and operational status are verified against the Asset Inventory Record.</t>
+                                            <t t-elif="line.sequence == 2">
+                                                <div>- The charging station / battery swapping cabinet area and all equipment are cleaned and wiped thoroughly.</div>
+                                                <div>- Trash and mud are swept up, collected, and disposed of at locations designated by the facility.</div>
+                                            </t>
+                                            <t t-elif="line.sequence == 3">Signboards intact, not damaged or tilted; sign lighting operational.</t>
+                                            <t t-elif="line.sequence == 4">Lighting operates normally; timer settings are correct and seasonally adjusted.</t>
+                                            <t t-elif="line.sequence == 5">Wheel stoppers secured; markings did not fade &gt;10%; concrete base intact.</t>
+                                            <t t-elif="line.sequence == 6">Fire cabinets intact; extinguishers in green zone; labels, checklists, and accessories complete.</t>
+                                            <t t-elif="line.sequence == 7">Asset labels, regulations, signage, QR codes complete and legible.</t>
+                                            <t t-elif="line.sequence == 8">Cabinet secure; no corrosion; devices show no damage or overheating.</t>
+                                            <t t-elif="line.sequence == 9">Cameras operational; correct coverage; time synchronized with local time.</t>
+                                            <t t-elif="line.sequence == 10">Cabinets intact; labels and diagrams present; wiring secure; phase covers installed.</t>
+                                            <t t-elif="line.sequence == 11">
+                                                <div>- Chargers, display screens, connectors, and cooling systems operate normally; approved software/firmware version installed; test charging performed for at least 15 minutes with stable operation and no errors or abnormal alarms.</div>
+                                            </t>
+                                            <t t-elif="line.sequence == 12">
+                                                <div>- Chargers, display screens, connectors, and cooling systems operate normally; approved software/firmware version installed; test charging performed for at least 15 minutes with stable operation and no errors or abnormal alarms.</div>
+                                            </t>
+                                            <t t-elif="line.sequence == 13">
+                                                <div>- The battery swapping cabinet is operating normally (no active alerts; no abnormalities observed from the exterior).</div>
+                                                <div>- The display screen is functioning properly and shows clear visuals.</div>
+                                                <div>- Check that there are sufficient batteries in all battery storage slots (SLOCs).</div>
+                                            </t>
+                                            <t t-else=""><span t-field="line.description"/></t>
+                                        </td>
+                                        <td class="status">
+                                            <t t-if="line.answer == 'ok'">OK</t>
+                                            <t t-elif="line.answer == 'nok'">NOK</t>
+                                            <t t-elif="line.answer == 'na'">N/A</t>
+                                        </td>
+                                        <td class="remarks"><span t-out="line.remarks or '-'"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="pm-subtitle">C. MAINTENANCE CONCLUSION</div>
+                        <table class="pm-conclusion">
+                            <tbody>
+                                <tr>
+                                    <td class="label">Overall Status</td>
+                                    <td>
+                                        <t t-if="o.pm_overall_status == 'ok'">OK</t>
+                                        <t t-elif="o.pm_overall_status == 'ok_with_note'">OK with note</t>
+                                        <t t-elif="o.pm_overall_status == 'nok'">NOK</t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="summary-box">
+                                        <strong>Summary:</strong><br/>
+                                        <span t-out="o.pm_conclusion or ''"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pm-subtitle">D. ISSUES &amp; FOLLOW-UP ACTIONS</div>
+                        <table class="pm-followup">
+                            <thead>
+                                <tr>
+                                    <th class="row-no">No.</th>
+                                    <th>Issue Description</th>
+                                    <th>Root Cause<br/>(if known)</th>
+                                    <th>Corrective Action</th>
+                                    <th>Responsible Party</th>
+                                    <th>Target<br/>Completion Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="row-no">1</td>
+                                    <td><span t-out="o.pm_issue or 'No Issue'"/></td>
+                                    <td><span t-out="o.pm_root_cause or ''"/></td>
+                                    <td><span t-out="o.pm_corrective_action or ''"/></td>
+                                    <td>
+                                        <t t-if="o.pm_responsible == 'chargecore'">CHARGECORE</t>
+                                        <t t-elif="o.pm_responsible == 'starcharge'">STARCHARGE</t>
+                                        <t t-elif="o.pm_responsible == 'vgreen'">VGREEN</t>
+                                        <t t-elif="o.pm_responsible == 'cp'">CP</t>
+                                    </td>
+                                    <td><span t-field="o.pm_target_finish_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-no">2</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-no">3</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="pm-sign">
+                            <tbody>
+                                <tr>
+                                    <td class="head">Maintenance Personnel<br/><span class="sub">Signature/ Name</span></td>
+                                    <td class="head">Site Representatives (if applicable)<br/><span class="sub">Signature/ Name</span></td>
+                                    <td class="head">Operations/ Asset Management<br/><span class="sub">Signature/ Name</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="sign-space"><span t-out="o.engineer_employee_id.name or ''"/></td>
+                                    <td class="sign-space"></td>
+                                    <td class="sign-space"></td>
+                                </tr>
+                                <tr>
+                                    <td class="date-row">Date: <span t-out="o.pm_date and '%s/%s/%s' % (o.pm_date.month, o.pm_date.day, o.pm_date.year) or '.... / .... / ............'"/></td>
+                                    <td class="date-row">Date: .... / .... / ............</td>
+                                    <td class="date-row">Date: .... / .... / ............</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <t t-if="o.photo_line_ids">
+                        <t t-foreach="range(0, len(o.photo_line_ids), 12)" t-as="page_start">
+                            <div class="page pm-photo-page page-break">
+                                <div class="pm-photo-title">Picture Attachments</div>
+                                <table class="pm-photo-table">
+                                    <tbody>
+                                        <t t-foreach="range(0, 12, 3)" t-as="row_start">
+                                            <tr>
+                                                <t t-foreach="o.photo_line_ids[page_start + row_start:page_start + row_start + 3]" t-as="photo">
+                                                    <td>
+                                                        <div class="pm-photo-box">
+                                                            <img t-if="photo.image" t-att-src="image_data_uri(photo.image)"/>
+                                                        </div>
+                                                        <div class="pm-photo-name">
+                                                            <span t-out="photo.name"/>
+                                                            <span t-if="photo.note" class="pm-photo-note">(<span t-out="photo.note"/>)</span>
+                                                        </div>
+                                                    </td>
+                                                </t>
+                                                <t t-if="len(o.photo_line_ids[page_start + row_start:page_start + row_start + 3]) &lt; 3">
+                                                    <t t-foreach="range(3 - len(o.photo_line_ids[page_start + row_start:page_start + row_start + 3]))" t-as="blank_col">
+                                                        <td>
+                                                            <div class="pm-photo-box"></div>
+                                                            <div class="pm-photo-name"></div>
+                                                        </td>
+                                                    </t>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

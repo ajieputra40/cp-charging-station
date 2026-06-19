@@ -12,9 +12,13 @@
         "data/ir_sequence.xml",
         "data/ir_sequence_api_log.xml",
         "data/cm_activity_type_data.xml",
+        "data/cm_region_data.xml",
         "views/cm_master_views.xml",
         "views/cm_ticket_views.xml",
+        "views/cm_part_views.xml",
+        "views/pm_atp_ticket_views.xml",
         "views/cm_api_log_views.xml",
+        "report/pm_atp_ticket_report.xml",
         "views/cm_menu.xml",
         "views/res_config_settings_views.xml"
     ],
